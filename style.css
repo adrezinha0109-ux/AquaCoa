@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul-escuro:  #023e8a;
+    --azul-medio:   #0077b6;
+    --azul-claro:   #00b4d8;
+    --azul-palido:  #90e0ef;
+    --azul-gelo:    #caf0f8;
+    --ciano-vivo:   #48cae4;
+
+    --branco:       #ffffff;
+    --cinza-50:     #f8fafc;
+    --cinza-100:    #f1f5f9;
+    --cinza-200:    #e2e8f0;
+    --cinza-600:    #475569;
+    --cinza-800:    #1e293b;
+
+    --card-radius:  20px;
+    --btn-radius:   12px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--cinza-800);
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse 70% 50% at 0% 0%,   rgba(0,180,216,0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(72,202,228,0.4) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 50%,  rgba(0,119,182,0.25) 0%, transparent 70%),
+        linear-gradient(145deg, #0a4f7e 0%, #0096c7 50%, #48cae4 100%);
+}
+
+/* ── HEADER ───────────────────────────────────────── */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(2, 40, 100, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header-brand h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--branco);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.header-brand p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 1px;
+    letter-spacing: 0.03em;
+}
+
+nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    transition: 0.2s ease;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.3);
+    color: var(--branco);
+}
+
+nav a.ativo {
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.4);
+    color: var(--branco);
+}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+    text-align: center;
+    padding: 64px 24px 40px;
+    animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.hero h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--branco);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* ── GRADE DE CARDS ───────────────────────────────── */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 0 24px 64px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.92);
+    border-radius: var(--card-radius);
+    padding: 28px 28px 24px;
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 8px 32px rgba(0, 55, 120, 0.18);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 55, 120, 0.28);
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3) { animation-delay: 0.19s; }
+.card:nth-child(4) { animation-delay: 0.26s; }
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+}
+
+.card-icon.azul    { background: #dbeafe; }
+.card-icon.ciano   { background: #e0f7fa; }
+.card-icon.verde   { background: #dcfce7; }
+.card-icon.roxo    { background: #ede9fe; }
+.card-icon.laranja { background: #fff7ed; }
+
+.card h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--azul-escuro);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+.card p {
+    font-size: 0.88rem;
+    color: var(--cinza-600);
+    line-height: 1.6;
+}
+
+.card.destaque {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 100%);
+    color: var(--branco);
+    border: none;
+}
+
+.card.destaque h3 {
+    color: var(--branco);
+    font-size: 1.2rem;
+}
+
+.card.destaque p {
+    color: rgba(255,255,255,0.8);
+}
+
+.card.destaque .card-icon {
+    background: rgba(255,255,255,0.15);
+}
+
+@media (max-width: 640px) {
+    .card.destaque { grid-column: span 1; }
+}
+
+/* ── SEÇÃO PADRÃO ─────────────────────────────────── */
+section {
+    padding: 48px 24px 64px;
+    display: flex;
+    justify-content: center;
+}
+
+.section-box {
+    background: rgba(255,255,255,0.93);
+    padding: 36px 40px;
+    border-radius: var(--card-radius);
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 16px 50px rgba(0, 55, 120, 0.2);
+    border: 1px solid rgba(255,255,255,0.7);
+    animation: fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.section-box h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--azul-medio);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+/* ── QUIZ ─────────────────────────────────────────── */
+#pergunta {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cinza-800);
+    background: var(--azul-gelo);
+    border-left: 4px solid var(--azul-claro);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+}
+
+#respostas button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px 18px;
+    border: 1.5px solid var(--cinza-200);
+    border-radius: var(--btn-radius);
+    background: var(--cinza-50);
+    color: var(--cinza-800);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#respostas button:hover:not(:disabled) {
+    background: var(--azul-gelo);
+    border-color: var(--azul-palido);
+    color: var(--azul-escuro);
+    transform: translateX(5px);
+}
+
+#respostas button.selecionada {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #0369a1;
+}
+
+#quiz-container > button {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--btn-radius);
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+    color: var(--branco);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 0 4px 16px rgba(0,119,182,0.35);
+    letter-spacing: 0.01em;
+}
+
+#quiz-container > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,119,182,0.45);
+}
+
+#quiz-container > button:active {
+    transform: translateY(0);
+}
+
+/* ── FOOTER ───────────────────────────────────────── */
+footer {
+    text-align: center;
+    padding: 16px 32px;
+    background: rgba(2, 40, 100, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+/* Footer fixo apenas no quiz */
+body.pagina-quiz footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+body.pagina-quiz section {
+    padding-bottom: 80px;
+}
+
+/* ── CRÉDITOS - LAYOUT COM FOOTER NO RODAPÉ ───────── */
+body.pagina-creditos {
+    display: flex;
+    flex-direction: column;
+}
+
+body.pagina-creditos .secao-creditos {
+    flex: 1;
+}
+
+/* ── CRÉDITOS - EQUIPE ────────────────────────────── */
+.secao-creditos {
+    padding: 48px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.creditos-titulo {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--branco);
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    margin-bottom: 6px;
+}
+
+.creditos-subtitulo {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+    margin-bottom: 36px;
+}
+
+.creditos-box {
+    background: rgba(255,255,255,0.93);
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 16px 50px rgba(0, 55, 120, 0.2);
+    padding: 36px 32px;
+    max-width: 680px;
+    width: 100%;
+    animation: fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.creditos-box-titulo {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--azul-medio);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.creditos-box-subtitulo {
+    color: var(--cinza-600);
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+}
+
+.equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.membro-card {
+    background: var(--cinza-50);
+    border-radius: 14px;
+    border: 1px solid var(--cinza-200);
+    padding: 18px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.membro-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 55, 120, 0.15);
+    background: var(--azul-gelo);
+    border-color: var(--azul-palido);
+}
+
+.membro-card:nth-child(1) { animation-delay: 0.05s; }
+.membro-card:nth-child(2) { animation-delay: 0.10s; }
+.membro-card:nth-child(3) { animation-delay: 0.15s; }
+.membro-card:nth-child(4) { animation-delay: 0.20s; }
+.membro-card:nth-child(5) { animation-delay: 0.25s; }
+.membro-card:nth-child(6) { animation-delay: 0.30s; }
+
+.membro-foto {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--azul-claro);
+    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.2);
+    background: var(--azul-gelo);
+    flex-shrink: 0;
+}
+
+.membro-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.membro-nome {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--azul-escuro);
+    text-align: center;
+}
+
+/* ── ANIMAÇÃO ─────────────────────────────────────── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVO ───────────────────────────────────── */
+@media (max-width: 600px) {
+    header { padding: 14px 18px; }
+    footer { padding: 14px 18px; }
+    .hero  { padding: 48px 18px 32px; }
+    .cards-grid { padding: 0 18px 48px; gap: 14px; }
+    .section-box { padding: 24px 20px; }
+    .equipe-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .creditos-box { padding: 24px 16px; }
+}
